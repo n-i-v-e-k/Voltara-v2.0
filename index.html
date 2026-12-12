@@ -18,6 +18,27 @@
         .border-voltara-orange { border-color: #F26522; }
         .voltara-dark { color: #161616; }
         .bg-voltara-dark { background-color: #161616; }
+
+        /* En modo claro: icono naranja sobre negro; al pasar/seleccionar tarjeta: blanco sobre naranja */
+        .voltara-card-icon {
+            background-color: #161616;
+            color: #F26522;
+        }
+        .voltara-card:hover .voltara-card-icon,
+        .voltara-card:focus-within .voltara-card-icon,
+        .voltara-card.seleccionada .voltara-card-icon {
+            background-color: #F26522;
+            color: #FFFFFF;
+        }
+
+        /* En modo oscuro: icono siempre blanco sobre fondo naranja */
+        body.modo-oscuro .voltara-card-icon,
+        body.modo-oscuro .voltara-card:hover .voltara-card-icon,
+        body.modo-oscuro .voltara-card:focus-within .voltara-card-icon,
+        body.modo-oscuro .voltara-card.seleccionada .voltara-card-icon {
+            background-color: #F26522;
+            color: #FFFFFF;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-[#F26522] selection:text-white">
@@ -222,14 +243,14 @@
 
             <!-- Tarjeta de Contacto Directo -->
             <div class="md:col-span-5">
-                <div data-tema-item="card" class="bg-white border border-neutral-200 border-t-4 border-t-[#161616] rounded-2xl p-7 shadow-xl transition-colors">
+                <div data-tema-item="card" class="voltara-card bg-white border border-neutral-200 border-t-4 border-t-[#161616] rounded-2xl p-7 shadow-xl transition-colors">
                     <div class="pb-4 mb-5 border-b border-neutral-200 flex items-center justify-between" data-tema-item="divider">
                         <div>
                             <span class="text-xs uppercase tracking-widest text-[#F26522] font-bold">Contacto Directo</span>
                             <h2 class="voltara-heading text-xl font-extrabold text-[#161616] mt-0.5">Jorge Huerta Julca</h2>
                             <p class="voltara-muted text-xs text-neutral-500">Gerente General &bull; Representante Legal</p>
                         </div>
-                        <div class="w-11 h-11 rounded-full bg-[#161616] text-[#F26522] flex items-center justify-center text-lg shrink-0">
+                        <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                             <i class="fas fa-user-tie"></i>
                         </div>
                     </div>
@@ -292,9 +313,9 @@
 
         <!-- Visión y Misión -->
         <div id="identidad" class="grid md:grid-cols-2 gap-7 mb-10 scroll-mt-24">
-            <div data-tema-item="card" class="bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-2xl transition shadow-2xs">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-2xl transition shadow-2xs cursor-pointer">
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="w-11 h-11 rounded-xl bg-[#161616] text-[#F26522] flex items-center justify-center text-lg">
+                    <div class="voltara-card-icon w-11 h-11 rounded-xl flex items-center justify-center text-lg transition-colors">
                         <i class="fas fa-eye"></i>
                     </div>
                     <h3 class="voltara-heading text-xl font-extrabold text-[#161616]">Nuestra Visión</h3>
@@ -304,9 +325,9 @@
                 </p>
             </div>
 
-            <div data-tema-item="card" class="bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-2xl transition shadow-2xs">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-2xl transition shadow-2xs cursor-pointer">
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="w-11 h-11 rounded-xl bg-[#F26522] text-white flex items-center justify-center text-lg">
+                    <div class="voltara-card-icon w-11 h-11 rounded-xl flex items-center justify-center text-lg transition-colors">
                         <i class="fas fa-bullseye"></i>
                     </div>
                     <h3 class="voltara-heading text-xl font-extrabold text-[#161616]">Nuestra Misión</h3>
@@ -317,29 +338,41 @@
             </div>
         </div>
 
-        <!-- Valores de Marca (Recuadros en blanco en modo claro / oscuros en modo oscuro) -->
+        <!-- Valores de Marca -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div data-tema-item="card" class="bg-white border border-neutral-200 border-b-4 border-b-[#F26522] p-5 rounded-xl shadow-2xs transition-colors">
-                <h4 class="voltara-heading font-extrabold text-sm uppercase tracking-wider mb-1.5">
-                    <i class="fas fa-shield-halved text-[#F26522] mr-1.5"></i>Seguridad
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] border-b-4 border-b-[#F26522] p-5 rounded-xl shadow-2xs transition cursor-pointer">
+                <h4 class="voltara-heading font-extrabold text-sm uppercase tracking-wider mb-2 flex items-center gap-2">
+                    <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                        <i class="fas fa-shield-halved"></i>
+                    </span>
+                    <span>Seguridad</span>
                 </h4>
                 <p class="voltara-lead text-xs text-neutral-600 leading-relaxed">Cero incidentes mediante estrictos protocolos SST.</p>
             </div>
-            <div data-tema-item="card" class="bg-white border border-neutral-200 border-b-4 border-b-[#F26522] p-5 rounded-xl shadow-2xs transition-colors">
-                <h4 class="voltara-heading font-extrabold text-sm uppercase tracking-wider mb-1.5">
-                    <i class="fas fa-award text-[#F26522] mr-1.5"></i>Calidad
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] border-b-4 border-b-[#F26522] p-5 rounded-xl shadow-2xs transition cursor-pointer">
+                <h4 class="voltara-heading font-extrabold text-sm uppercase tracking-wider mb-2 flex items-center gap-2">
+                    <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                        <i class="fas fa-award"></i>
+                    </span>
+                    <span>Calidad</span>
                 </h4>
                 <p class="voltara-lead text-xs text-neutral-600 leading-relaxed">Materiales de primera línea y mano de obra de alta precisión.</p>
             </div>
-            <div data-tema-item="card" class="bg-white border border-neutral-200 border-b-4 border-b-[#F26522] p-5 rounded-xl shadow-2xs transition-colors">
-                <h4 class="voltara-heading font-extrabold text-sm uppercase tracking-wider mb-1.5">
-                    <i class="fas fa-gauge-high text-[#F26522] mr-1.5"></i>Eficiencia
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] border-b-4 border-b-[#F26522] p-5 rounded-xl shadow-2xs transition cursor-pointer">
+                <h4 class="voltara-heading font-extrabold text-sm uppercase tracking-wider mb-2 flex items-center gap-2">
+                    <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                        <i class="fas fa-gauge-high"></i>
+                    </span>
+                    <span>Eficiencia</span>
                 </h4>
                 <p class="voltara-lead text-xs text-neutral-600 leading-relaxed">Máximo aprovechamiento energético y de recursos.</p>
             </div>
-            <div data-tema-item="card" class="bg-white border border-neutral-200 border-b-4 border-b-[#F26522] p-5 rounded-xl shadow-2xs transition-colors">
-                <h4 class="voltara-heading font-extrabold text-sm uppercase tracking-wider mb-1.5">
-                    <i class="fas fa-handshake text-[#F26522] mr-1.5"></i>Compromiso
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] border-b-4 border-b-[#F26522] p-5 rounded-xl shadow-2xs transition cursor-pointer">
+                <h4 class="voltara-heading font-extrabold text-sm uppercase tracking-wider mb-2 flex items-center gap-2">
+                    <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                        <i class="fas fa-handshake"></i>
+                    </span>
+                    <span>Compromiso</span>
                 </h4>
                 <p class="voltara-lead text-xs text-neutral-600 leading-relaxed">Alianza estratégica para el éxito de su inversión.</p>
             </div>
@@ -357,9 +390,9 @@
         <!-- Ingeniería Eléctrica Detallada -->
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7 mb-10">
             <!-- Servicio 1: Montaje de Subestaciones Eléctricas -->
-            <div data-tema-item="card" class="bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition group shadow-2xs">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition shadow-2xs cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#161616] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-plug-circle-bolt"></i>
                     </div>
                     <h3 class="voltara-heading text-lg font-bold text-[#161616] leading-snug">Montaje de Subestaciones Eléctricas</h3>
@@ -370,9 +403,9 @@
             </div>
 
             <!-- Servicio 2: Celdas de Media Tensión e Infraestructura -->
-            <div data-tema-item="card" class="bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition group shadow-2xs">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition shadow-2xs cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#161616] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-bolt"></i>
                     </div>
                     <h3 class="voltara-heading text-lg font-bold text-[#161616] leading-snug">Celdas de Media Tensión e Infraestructura</h3>
@@ -383,9 +416,9 @@
             </div>
 
             <!-- Servicio 3: Instalaciones Eléctricas Técnicas -->
-            <div data-tema-item="card" class="bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition group shadow-2xs">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition shadow-2xs cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#161616] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-drafting-compass"></i>
                     </div>
                     <h3 class="voltara-heading text-lg font-bold text-[#161616] leading-snug">Instalaciones Eléctricas Técnicas</h3>
@@ -396,9 +429,9 @@
             </div>
 
             <!-- Servicio 4: Seguridad, Canalizaciones y Tendido -->
-            <div data-tema-item="card" class="bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition group shadow-2xs">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition shadow-2xs cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#161616] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-cable-car"></i>
                     </div>
                     <h3 class="voltara-heading text-lg font-bold text-[#161616] leading-snug">Seguridad, Canalizaciones y Tendido</h3>
@@ -411,9 +444,9 @@
             </div>
 
             <!-- Servicio 5: Automatización Industrial y Tableros -->
-            <div data-tema-item="card" class="bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition group shadow-2xs">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition shadow-2xs cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#161616] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-microchip"></i>
                     </div>
                     <h3 class="voltara-heading text-lg font-bold text-[#161616] leading-snug">Automatización Industrial y Tableros</h3>
@@ -424,9 +457,9 @@
             </div>
 
             <!-- Servicio 6: Mantenimiento y Eficiencia Energética -->
-            <div data-tema-item="card" class="bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition group shadow-2xs">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition shadow-2xs cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#161616] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-lightbulb"></i>
                     </div>
                     <h3 class="voltara-heading text-lg font-bold text-[#161616] leading-snug">Mantenimiento y Eficiencia Energética</h3>
@@ -441,9 +474,9 @@
         <!-- Construcción Civil y Especialidades Complementarias -->
         <div class="grid md:grid-cols-3 gap-7">
             <!-- Construcción Civil -->
-            <div data-tema-item="card-soft" class="bg-neutral-50 border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition group shadow-2xs">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card-soft" class="voltara-card bg-neutral-50 border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition shadow-2xs cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#F26522] text-white flex items-center justify-center text-lg shrink-0 transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-building"></i>
                     </div>
                     <h3 class="voltara-heading text-lg font-bold text-[#161616] leading-snug">Construcción Civil</h3>
@@ -457,9 +490,9 @@
             </div>
 
             <!-- Contraincendio -->
-            <div data-tema-item="card-soft" class="bg-neutral-50 border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition group shadow-2xs">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card-soft" class="voltara-card bg-neutral-50 border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition shadow-2xs cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#F26522] text-white flex items-center justify-center text-lg shrink-0 transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-fire"></i>
                     </div>
                     <h3 class="voltara-heading text-lg font-bold text-[#161616] leading-snug">Sistema Contraincendio</h3>
@@ -470,9 +503,9 @@
             </div>
 
             <!-- Redes y CCTV -->
-            <div data-tema-item="card-soft" class="bg-neutral-50 border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition group shadow-2xs">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card-soft" class="voltara-card bg-neutral-50 border border-neutral-200 hover:border-[#F26522] p-7 rounded-xl transition shadow-2xs cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#F26522] text-white flex items-center justify-center text-lg shrink-0 transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-video"></i>
                     </div>
                     <h3 class="voltara-heading text-lg font-bold text-[#161616] leading-snug">Redes, Cableado y CCTV</h3>
@@ -493,24 +526,49 @@
                 <div class="w-24 h-1 bg-voltara-orange mt-3 rounded"></div>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <div data-tema-item="card" class="bg-white border border-neutral-200 border-t-4 border-t-[#F26522] p-5 rounded-xl shadow-2xs transition-colors">
-                    <h3 class="voltara-heading font-bold text-[#161616] text-sm mb-1.5"><i class="fas fa-scale-balanced text-[#F26522] mr-1.5"></i>Normativa Técnica</h3>
+                <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] border-t-4 border-t-[#F26522] p-5 rounded-xl shadow-2xs transition cursor-pointer">
+                    <h3 class="voltara-heading font-bold text-[#161616] text-sm mb-2 flex items-center gap-2">
+                        <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                            <i class="fas fa-scale-balanced"></i>
+                        </span>
+                        <span>Normativa Técnica</span>
+                    </h3>
                     <p class="voltara-lead text-xs text-neutral-600 leading-relaxed">Cumplimiento estricto del Código Nacional de Electricidad y normativas vigentes.</p>
                 </div>
-                <div data-tema-item="card" class="bg-white border border-neutral-200 border-t-4 border-t-[#F26522] p-5 rounded-xl shadow-2xs transition-colors">
-                    <h3 class="voltara-heading font-bold text-[#161616] text-sm mb-1.5"><i class="fas fa-file-invoice-dollar text-[#F26522] mr-1.5"></i>Transparencia Comercial</h3>
+                <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] border-t-4 border-t-[#F26522] p-5 rounded-xl shadow-2xs transition cursor-pointer">
+                    <h3 class="voltara-heading font-bold text-[#161616] text-sm mb-2 flex items-center gap-2">
+                        <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </span>
+                        <span>Transparencia Comercial</span>
+                    </h3>
                     <p class="voltara-lead text-xs text-neutral-600 leading-relaxed">Presupuestos detallados y explicados con claridad, sin costos ocultos.</p>
                 </div>
-                <div data-tema-item="card" class="bg-white border border-neutral-200 border-t-4 border-t-[#F26522] p-5 rounded-xl shadow-2xs transition-colors">
-                    <h3 class="voltara-heading font-bold text-[#161616] text-sm mb-1.5"><i class="fas fa-clock text-[#F26522] mr-1.5"></i>Puntualidad de Entrega</h3>
+                <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] border-t-4 border-t-[#F26522] p-5 rounded-xl shadow-2xs transition cursor-pointer">
+                    <h3 class="voltara-heading font-bold text-[#161616] text-sm mb-2 flex items-center gap-2">
+                        <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                            <i class="fas fa-clock"></i>
+                        </span>
+                        <span>Puntualidad de Entrega</span>
+                    </h3>
                     <p class="voltara-lead text-xs text-neutral-600 leading-relaxed">Entregas exactas en el plazo pactado para cuidar su tiempo y productividad.</p>
                 </div>
-                <div data-tema-item="card" class="bg-white border border-neutral-200 border-t-4 border-t-[#F26522] p-5 rounded-xl shadow-2xs transition-colors">
-                    <h3 class="voltara-heading font-bold text-[#161616] text-sm mb-1.5"><i class="fas fa-file-contract text-[#F26522] mr-1.5"></i>Respaldo Legal</h3>
+                <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] border-t-4 border-t-[#F26522] p-5 rounded-xl shadow-2xs transition cursor-pointer">
+                    <h3 class="voltara-heading font-bold text-[#161616] text-sm mb-2 flex items-center gap-2">
+                        <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                            <i class="fas fa-file-contract"></i>
+                        </span>
+                        <span>Respaldo Legal</span>
+                    </h3>
                     <p class="voltara-lead text-xs text-neutral-600 leading-relaxed">Facturación electrónica autorizada y emisión de certificados de conformidad eléctrica.</p>
                 </div>
-                <div data-tema-item="card" class="bg-white border border-neutral-200 border-t-4 border-t-[#F26522] p-5 rounded-xl shadow-2xs transition-colors">
-                    <h3 class="voltara-heading font-bold text-[#161616] text-sm mb-1.5"><i class="fas fa-broom text-[#F26522] mr-1.5"></i>Respeto al Espacio</h3>
+                <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-white border border-neutral-200 hover:border-[#F26522] border-t-4 border-t-[#F26522] p-5 rounded-xl shadow-2xs transition cursor-pointer">
+                    <h3 class="voltara-heading font-bold text-[#161616] text-sm mb-2 flex items-center gap-2">
+                        <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                            <i class="fas fa-broom"></i>
+                        </span>
+                        <span>Respeto al Espacio</span>
+                    </h3>
                     <p class="voltara-lead text-xs text-neutral-600 leading-relaxed">Ejecución bajo estrictas políticas de orden, limpieza y seguridad.</p>
                 </div>
             </div>
@@ -733,11 +791,11 @@
                 <!-- Datos Adicionales + Ubicación Google Maps -->
                 <div class="lg:col-span-6 space-y-6">
                     <!-- Tarjeta de Información Corporativa -->
-                    <div data-tema-item="card" class="bg-white border border-neutral-200 border-t-4 border-t-[#161616] rounded-2xl p-7 shadow-lg transition-colors">
+                    <div data-tema-item="card" class="voltara-card bg-white border border-neutral-200 border-t-4 border-t-[#161616] rounded-2xl p-7 shadow-lg transition-colors">
                         <h3 class="voltara-heading text-lg font-extrabold text-[#161616] mb-4">Información de Atención</h3>
                         <div class="grid sm:grid-cols-2 gap-4 text-xs md:text-sm">
                             <div class="flex items-start gap-3">
-                                <div class="w-9 h-9 rounded-lg bg-[#161616] text-[#F26522] flex items-center justify-center shrink-0 mt-0.5">
+                                <div class="voltara-card-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors">
                                     <i class="fas fa-user-tie"></i>
                                 </div>
                                 <div>
@@ -747,7 +805,7 @@
                             </div>
 
                             <div class="flex items-start gap-3">
-                                <div class="w-9 h-9 rounded-lg bg-[#F26522] text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <div class="voltara-card-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors">
                                     <i class="fas fa-phone"></i>
                                 </div>
                                 <div>
@@ -757,7 +815,7 @@
                             </div>
 
                             <div class="flex items-start gap-3">
-                                <div class="w-9 h-9 rounded-lg bg-[#161616] text-[#F26522] flex items-center justify-center shrink-0 mt-0.5">
+                                <div class="voltara-card-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors">
                                     <i class="fas fa-envelope"></i>
                                 </div>
                                 <div>
@@ -768,7 +826,7 @@
                             </div>
 
                             <div class="flex items-start gap-3">
-                                <div class="w-9 h-9 rounded-lg bg-[#F26522] text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <div class="voltara-card-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors">
                                     <i class="fas fa-clock"></i>
                                 </div>
                                 <div>
@@ -779,7 +837,7 @@
                             </div>
 
                             <div data-tema-item="divider" class="sm:col-span-2 flex items-start gap-3 pt-3 border-t border-neutral-200">
-                                <div class="w-9 h-9 rounded-lg bg-[#161616] text-[#F26522] flex items-center justify-center shrink-0 mt-0.5">
+                                <div class="voltara-card-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors">
                                     <i class="fas fa-location-dot"></i>
                                 </div>
                                 <div>
@@ -883,9 +941,26 @@
     <!-- Script para filtrar la galería de proyectos -->
     <script>
         let modoOscuroActivo = false;
+        let menuAbierto = false;
+
+        function sincronizarBloqueoScroll() {
+            const lightboxAbierto = !document.getElementById('lightbox').classList.contains('hidden');
+            document.body.style.overflow = (menuAbierto || lightboxAbierto) ? 'hidden' : '';
+        }
+
+        function seleccionarTarjeta(tarjeta) {
+            const yaSeleccionada = tarjeta.classList.contains('seleccionada');
+            document.querySelectorAll('.voltara-card.seleccionada').forEach(el => {
+                el.classList.remove('seleccionada', 'border-[#F26522]', 'ring-2', 'ring-[#F26522]/30');
+            });
+            if (!yaSeleccionada) {
+                tarjeta.classList.add('seleccionada', 'border-[#F26522]', 'ring-2', 'ring-[#F26522]/30');
+            }
+        }
 
         function aplicarTema(oscuro) {
             modoOscuroActivo = oscuro;
+            document.body.classList.toggle('modo-oscuro', oscuro);
 
             document.body.style.backgroundColor = oscuro ? '#161616' : '#FFFFFF';
             document.body.style.color = oscuro ? '#F3F4F6' : '#1F2937';
@@ -1037,8 +1112,10 @@
 
             const menuLateral = document.getElementById('menu-lateral');
             if (menuLateral) {
-                const cerrado = menuLateral.classList.contains('-translate-x-full');
-                menuLateral.className = `fixed top-0 left-0 z-[70] h-full w-72 ${oscuro ? 'bg-[#121212] border-r border-neutral-800' : 'bg-white border-r border-neutral-200'} shadow-2xl transform ${cerrado ? '-translate-x-full' : 'translate-x-0'} transition-transform duration-300 ease-in-out flex flex-col justify-between`;
+                menuLateral.classList.toggle('bg-white', !oscuro);
+                menuLateral.classList.toggle('border-neutral-200', !oscuro);
+                menuLateral.classList.toggle('bg-[#121212]', oscuro);
+                menuLateral.classList.toggle('border-neutral-800', oscuro);
             }
 
             document.querySelectorAll('[data-tema-item="nav"]').forEach(el => {
@@ -1101,15 +1178,21 @@
         }
 
         function abrirMenuLateral() {
-            document.getElementById('menu-lateral').classList.remove('-translate-x-full');
+            menuAbierto = true;
+            const menuLateral = document.getElementById('menu-lateral');
+            menuLateral.classList.remove('-translate-x-full');
+            menuLateral.classList.add('translate-x-0');
             document.getElementById('menu-backdrop').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
+            sincronizarBloqueoScroll();
         }
 
         function cerrarMenuLateral() {
-            document.getElementById('menu-lateral').classList.add('-translate-x-full');
+            menuAbierto = false;
+            const menuLateral = document.getElementById('menu-lateral');
+            menuLateral.classList.remove('translate-x-0');
+            menuLateral.classList.add('-translate-x-full');
             document.getElementById('menu-backdrop').classList.add('hidden');
-            document.body.style.overflow = '';
+            sincronizarBloqueoScroll();
         }
 
         function navegarSeccion(id) {
@@ -1176,14 +1259,14 @@
             document.getElementById('lightbox-desc').textContent = elemento.dataset.desc;
             lightbox.classList.remove('hidden');
             lightbox.classList.add('flex');
-            document.body.style.overflow = 'hidden';
+            sincronizarBloqueoScroll();
         }
 
         function cerrarLightbox() {
             const lightbox = document.getElementById('lightbox');
             lightbox.classList.add('hidden');
             lightbox.classList.remove('flex');
-            document.body.style.overflow = '';
+            sincronizarBloqueoScroll();
         }
 
         function cerrarLightboxFondo(event) {
